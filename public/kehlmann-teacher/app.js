@@ -39,25 +39,6 @@ function currentClassroom() {
   return state.overview?.classes.find((entry) => entry.id === state.selectedClassId) || state.overview?.classes[0] || null;
 }
 
-async function copyText(value, successMessage) {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(value);
-      state.notice = successMessage;
-      state.error = "";
-      render();
-      return;
-    }
-  } catch {
-    // fall through to prompt-based fallback
-  }
-
-  window.prompt("Bitte kopiere den folgenden Wert manuell:", value);
-  state.notice = "Zwischenablage im Browser nicht direkt verfügbar. Der Code wurde zum manuellen Kopieren angezeigt.";
-  state.error = "";
-  render();
-}
-
 function renderLessonOptions(classroom, key) {
   return state.overview.lessons.map((lesson) => `
     <option value="${lesson.id}" ${lesson.id === classroom[key] ? "selected" : ""}>
@@ -70,7 +51,7 @@ function renderClassCards() {
   return state.overview.classes.map((classroom) => `
     <button class="class-card ${classroom.id === state.selectedClassId ? "is-active" : ""}" data-action="select-class" data-class-id="${classroom.id}">
       <div class="eyebrow">${escapeHtml(classroom.name)}</div>
-      <h2>${escapeHtml(classroom.code)}</h2>
+      <h2>${escapeHtml(`${classroom.studentCount} Lernende`)}</h2>
       <p>${escapeHtml(`${classroom.studentCount} Lernende · Ø ${classroom.averageProgress}% Fortschritt`)}</p>
       <p>${escapeHtml(`Peer Review: ${classroom.peerReviewSummary.completedReviews}/${classroom.peerReviewSummary.totalAssignments}`)}</p>
     </button>
@@ -127,14 +108,13 @@ function renderLessonLinks() {
 }
 
 function renderTeacherGuide(classroom) {
-  const code = classroom?.code || "noch kein Code";
-  const openPassword = config.openPassword || "im Server gesetzt";
+  const classroomName = classroom?.name || "noch keine Lerngruppe";
   return `
     <article class="panel">
       <div class="panel-head">
         <div>
           <div class="eyebrow">Betriebsprotokoll</div>
-          <h2>Passwort, Klassen-Code und SEB sauber starten</h2>
+          <h2>Kuerzel und SEB sauber starten</h2>
         </div>
       </div>
       <div class="protocol-banner">
@@ -147,26 +127,26 @@ function renderTeacherGuide(classroom) {
           <strong>${escapeHtml(config.sebUrl || "/seb")}</strong>
         </div>
         <div class="protocol-chip">
-          <span>Aktuelles Unterrichtspasswort</span>
-          <strong>${escapeHtml(openPassword)}</strong>
+          <span>Offene Anmeldung</span>
+          <strong>Nur Kuerzel</strong>
         </div>
         <div class="protocol-chip">
-          <span>Aktueller Klassen-Code</span>
-          <strong>${escapeHtml(code)}</strong>
+          <span>Aktive Lerngruppe</span>
+          <strong>${escapeHtml(classroomName)}</strong>
         </div>
       </div>
       <div class="instruction-grid">
         <div class="instruction-card">
-          <strong>1. Kurs / Klasse anlegen</strong>
-          <p>Trage unter <em>Neue Klasse anlegen</em> einen eindeutigen Namen ein, zum Beispiel <em>Klasse 10B Deutsch</em>, und klicke auf <em>Klasse erstellen</em>. Damit wird sofort ein eigener Klassen-Code für diese Lerngruppe erzeugt.</p>
+          <strong>1. Lerngruppe anlegen</strong>
+          <p>Trage unter <em>Neue Lerngruppe anlegen</em> einen eindeutigen Namen ein, zum Beispiel <em>Klasse 10B Deutsch</em>, und klicke auf <em>Lerngruppe erstellen</em>.</p>
         </div>
         <div class="instruction-card">
-          <strong>2. Klassen-Code prüfen</strong>
-          <p>Nach dem Erstellen erscheint oben sofort der neue Klassen-Code. Aktuell ausgewählt ist: <strong>${escapeHtml(code)}</strong>. Mit <em>Code kopieren</em> gibst du genau diesen Code an die Klasse weiter.</p>
+          <strong>2. Freigabe eindeutig halten</strong>
+          <p>Aktuell ausgewählt ist: <strong>${escapeHtml(classroomName)}</strong>. Fuer die vereinfachte Anmeldung sollte pro Modus immer nur eine Lerngruppe gleichzeitig freigeschaltet sein.</p>
         </div>
         <div class="instruction-card">
-          <strong>3. Passwort festlegen oder prüfen</strong>
-          <p>Das Passwort wird nicht pro Klasse erzeugt, sondern gilt global für die offene Version. Aktuell ist hinterlegt: <strong>${escapeHtml(openPassword)}</strong>. Wenn du es ändern willst, passe auf Render die Umgebungsvariable <code>OPEN_VERSION_PASSWORD</code> an und deploye neu.</p>
+          <strong>3. Offene Anmeldung klären</strong>
+          <p>Fuer die offene Version braucht es kein zusaetzliches Unterrichtspasswort mehr. Lernende melden sich nur mit einem klaren Namen oder Kuerzel an.</p>
         </div>
         <div class="instruction-card">
           <strong>4. Freigaben setzen</strong>
@@ -174,23 +154,23 @@ function renderTeacherGuide(classroom) {
         </div>
         <div class="instruction-card">
           <strong>5. Offene Version starten</strong>
-          <p>Schüler*innen öffnen <em>${escapeHtml(config.openUrl || "/open")}</em>, tragen Klassen-Code, Namen oder Kürzel und das Unterrichtspasswort ein und klicken auf <em>Freischalten</em>. Die Kombination aus Passwort + Klassen-Code bestimmt den Zugang.</p>
+          <p>Schueler*innen oeffnen <em>${escapeHtml(config.openUrl || "/open")}</em>, tragen Namen oder Kuerzel ein und klicken auf <em>Freischalten</em>.</p>
         </div>
         <div class="instruction-card">
           <strong>6. SEB-Protokoll vor dem Unterricht</strong>
-          <p>1. Aktive SEB-Lektion wählen. 2. <em>Einstellungen speichern</em>. 3. Safe Exam Browser auf einem Testgerät starten. 4. <em>${escapeHtml(config.sebUrl || "/seb")}</em> öffnen. 5. Mit Klassen-Code und Testnamen anmelden. 6. Prüfen, ob genau die erwartete Lektion erscheint.</p>
+          <p>1. Aktive SEB-Lektion waehlen. 2. <em>Einstellungen speichern</em>. 3. Safe Exam Browser auf einem Testgeraet starten. 4. <em>${escapeHtml(config.sebUrl || "/seb")}</em> oeffnen. 5. Mit Testnamen anmelden. 6. Pruefen, ob genau die erwartete Lektion erscheint.</p>
         </div>
         <div class="instruction-card">
           <strong>7. Schüler-Registrierung im SEB</strong>
-          <p>Im Safe Exam Browser öffnen Schüler*innen <em>${escapeHtml(config.sebUrl || "/seb")}</em>, tragen nur Klassen-Code und Namen ein und klicken auf <em>Starten</em>. Ein zusätzliches Passwort gibt es dort nicht.</p>
+          <p>Im Safe Exam Browser oeffnen Schueler*innen <em>${escapeHtml(config.sebUrl || "/seb")}</em>, tragen nur Namen oder Kuerzel ein und klicken auf <em>Starten</em>.</p>
         </div>
         <div class="instruction-card">
           <strong>8. Minutiöse Endkontrolle</strong>
-          <p>Vor Unterrichtsbeginn immer einmal selbst durchspielen: Klasse angelegt, Code kopiert, Passwort notiert, offene Version getestet, SEB getestet, richtige Lektion sichtbar. Erst dann an die Lerngruppe ausgeben.</p>
+          <p>Vor Unterrichtsbeginn immer einmal selbst durchspielen: richtige Lerngruppe freigegeben, offene Version getestet, SEB getestet, richtige Lektion sichtbar. Erst dann an die Lerngruppe ausgeben.</p>
         </div>
         <div class="instruction-card">
           <strong>9. Wenn etwas schiefgeht</strong>
-          <p>Stimmt der Code nicht, nutze <em>Code neu erzeugen</em>. Taucht keine Klasse auf, wurde sie noch nicht erstellt. Scheitert der Login in <em>/open</em>, prüfe zusätzlich das Unterrichtspasswort. Öffnet sich <em>/seb</em> nicht, kontrolliere den Safe Exam Browser und ${config.hasSebConfigKeyHash ? "die hinterlegte SEB-Konfiguration." : "die SEB-Umgebung."}</p>
+          <p>Falls die Anmeldung scheitert, pruefe zuerst die Schreibweise des Kuerzels und ob nicht mehrere Lerngruppen gleichzeitig fuer denselben Modus freigeschaltet sind. Oeffnet sich <em>/seb</em> nicht, kontrolliere den Safe Exam Browser und ${config.hasSebConfigKeyHash ? "die hinterlegte SEB-Konfiguration." : "die SEB-Umgebung."}</p>
         </div>
       </div>
     </article>
@@ -224,8 +204,8 @@ function render() {
       <section class="hero panel">
         <div>
           <div class="eyebrow">Lehrer*innen-Dashboard</div>
-          <h1>Klassen, Codes, Fortschritt und Peer Review</h1>
-          <p>Hier steuerst du Klassen-Codes, das aktive SEB-Arbeitsset, Peer-Review-Zuweisungen und den Lernstand der einzelnen Schüler*innen für die 22-Bahnen-Einheit.</p>
+          <h1>Lerngruppen, Fortschritt und Peer Review</h1>
+          <p>Hier steuerst du Lerngruppen, das aktive SEB-Arbeitsset, Peer-Review-Zuweisungen und den Lernstand der einzelnen Schueler*innen fuer die 22-Bahnen-Einheit.</p>
         </div>
         <div class="hero-actions">
           <a class="button secondary" href="${escapeHtml(config.teacherEntryUrl || "/teacher-entry")}">Lehrer*inneneingang</a>
@@ -249,16 +229,6 @@ function render() {
           ${classroom ? `
             <form id="class-settings-form" class="form-grid">
               <input type="hidden" name="classId" value="${classroom.id}">
-              <div class="code-box">
-                <div>
-                  <div class="eyebrow">Aktueller Klassen-Code</div>
-                  <h3>${escapeHtml(classroom.code)}</h3>
-                </div>
-                <div class="row">
-                  <button type="button" class="button secondary" data-action="copy-code" data-code="${escapeHtml(classroom.code)}">Code kopieren</button>
-                  <button type="button" class="button secondary" data-action="regenerate-code" data-class-id="${classroom.id}">Code neu erzeugen</button>
-                </div>
-              </div>
               <label>
                 Klassenname
                 <input type="text" name="name" value="${escapeHtml(classroom.name)}">
@@ -312,10 +282,10 @@ function render() {
           ${state.error ? `<div class="notice-box error top-gap">${escapeHtml(state.error)}</div>` : ""}
           <form id="create-class-form" class="form-grid top-gap">
             <label>
-              Neue Klasse anlegen
+              Neue Lerngruppe anlegen
               <input type="text" name="name" placeholder="z. B. Klasse 10B">
             </label>
-            <button type="submit">Klasse erstellen</button>
+            <button type="submit">Lerngruppe erstellen</button>
           </form>
         </article>
 
@@ -383,24 +353,6 @@ document.addEventListener("click", async (event) => {
     render();
   }
 
-  if (action === "copy-code") {
-    await copyText(target.dataset.code, `Klassen-Code ${target.dataset.code} wurde in die Zwischenablage kopiert.`);
-  }
-
-  if (action === "regenerate-code") {
-    try {
-      state.overview = await request(`/reader-api/teacher/classes/${target.dataset.classId}/regenerate`, {
-        method: "POST"
-      });
-      state.notice = `Für die gewählte Klasse wurde ein neuer Code erzeugt: ${currentClassroom()?.code || ""}`;
-      state.error = "";
-      render();
-    } catch (error) {
-      state.error = error.message;
-      state.notice = "";
-      render();
-    }
-  }
 });
 
 document.addEventListener("submit", async (event) => {
@@ -422,8 +374,8 @@ document.addEventListener("submit", async (event) => {
         ? previousSelectedClassId
         : (previousSelectedClassId || state.overview.classes[0]?.id || null);
       state.notice = createdClassroom
-        ? `Klasse ${createdClassroom.name} erstellt. Neuer Klassen-Code: ${createdClassroom.code}. Die aktuelle Ansicht bleibt auf der bisher gewählten Lektion und Klasse.`
-        : "Klasse erstellt.";
+        ? `Lerngruppe ${createdClassroom.name} erstellt. Die aktuelle Ansicht bleibt auf der bisher gewaehlten Lektion und Lerngruppe.`
+        : "Lerngruppe erstellt.";
       state.error = "";
       event.target.reset();
       render();
@@ -453,7 +405,7 @@ document.addEventListener("submit", async (event) => {
           peerReviewInstructions: formData.get("peerReviewInstructions")
         })
       });
-      state.notice = "Klasseneinstellungen wurden gespeichert.";
+      state.notice = "Lerngruppen-Einstellungen wurden gespeichert.";
       state.error = "";
       render();
     } catch (error) {

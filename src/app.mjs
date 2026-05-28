@@ -18,7 +18,6 @@ const publicDir = path.resolve(__dirname, "../public");
 const readerDir = path.join(publicDir, "kehlmann-reader");
 const teacherDir = path.join(publicDir, "kehlmann-teacher");
 const readerAssetDir = path.join(publicDir, "reader/assets");
-const OPEN_PASSWORD = process.env.OPEN_VERSION_PASSWORD || process.env.KEHLMANN_OPEN_VERSION_PASSWORD || "giftmord";
 const TEACHER_PASSWORD = process.env.TEACHER_DASHBOARD_PASSWORD || "doeblin_berlin";
 const OPEN_COOKIE = "kehlmann_open_access";
 const STUDENT_COOKIE = "kehlmann_reader_student";
@@ -31,7 +30,6 @@ const ASSET_VERSION = process.env.RENDER_GIT_COMMIT || String(Date.now());
 
 function teacherRuntimeConfig() {
   return {
-    openPassword: OPEN_PASSWORD,
     openUrl: "/open",
     sebUrl: "/seb",
     teacherUrl: "/teacher",
@@ -457,7 +455,7 @@ function renderLandingPage() {
           <h1>Die beiden Freundinnen und ihr Giftmord</h1>
           <p>
             Autonome Lernlandschaft mit integriertem PDF, Registrierung, offenen und
-            SEB-geschützten Zugängen, Lehrer*innen-Dashboard, Klassen-Codes, Peer Review und
+            SEB-geschützten Zugängen, Lehrer*innen-Dashboard, Lerngruppensteuerung, Peer Review und
             differenziertem Fachfeedback. Die Einheit verbindet Literatur bewusst mit
             Forensik, Chemie/Toxikologie, Rechtswissenschaft, Geschichte, queerer
             Weimar-Forschung und Gattungsdebatten. Die neuen Quellen sitzen nicht als
@@ -563,7 +561,7 @@ function renderTeacherEntryPage({ lessonId, entryId } = {}) {
           <p>
             Diese Übersicht ist mit demselben Passwort wie das Lehrer*innen-Dashboard geschützt. Sie zeigt alle Lektionen,
             die zugehörigen Passagen, Fokusfragen, Seitenkorridore und Arbeitsaufträge direkt, ohne dass zuerst ein
-            Klassen-Code oder ein Schülerzugang freigeschaltet werden muss.
+            Schülerzugang freigeschaltet werden muss.
           </p>
           <div class="row">
             <a class="button" href="/">Zur Startseite</a>
@@ -574,7 +572,7 @@ function renderTeacherEntryPage({ lessonId, entryId } = {}) {
 
         <section class="panel">
           <div class="eyebrow">Betriebsprotokoll</div>
-          <h2>Passwort, Klassen-Code und SEB sauber starten</h2>
+          <h2>Kuerzel und SEB sauber starten</h2>
           <div class="meta-grid">
             <div class="meta-card">
               <strong>Offene Version</strong>
@@ -585,8 +583,8 @@ function renderTeacherEntryPage({ lessonId, entryId } = {}) {
               <p>${config.sebUrl}</p>
             </div>
             <div class="meta-card">
-              <strong>Aktuelles Unterrichtspasswort</strong>
-              <p>${config.openPassword}</p>
+              <strong>Offene Anmeldung</strong>
+              <p>Nur Name oder Kuerzel</p>
             </div>
             <div class="meta-card">
               <strong>SEB-Konfiguration</strong>
@@ -595,16 +593,16 @@ function renderTeacherEntryPage({ lessonId, entryId } = {}) {
           </div>
           <div class="teacher-entry-resource-list">
             <article class="resource-nav-card">
-              <strong>1. Klasse anlegen</strong>
-              <span>Im Lehrer*innen-Dashboard eine neue Klasse anlegen. Dabei wird sofort ein eigener Klassen-Code erzeugt.</span>
+              <strong>1. Lerngruppe anlegen</strong>
+              <span>Im Lehrer*innen-Dashboard eine neue Lerngruppe anlegen und genau eine offene bzw. eine SEB-Freigabe aktiv lassen.</span>
             </article>
             <article class="resource-nav-card">
-              <strong>2. Klassen-Code kopieren</strong>
-              <span>Den Code im Dashboard mit <em>Code kopieren</em> übernehmen oder mit <em>Code neu erzeugen</em> austauschen.</span>
+              <strong>2. Freigabe pruefen</strong>
+              <span>Vor dem Einsatz sicherstellen, dass pro Modus nur eine Lerngruppe freigeschaltet ist, damit die Anmeldung eindeutig zugeordnet werden kann.</span>
             </article>
             <article class="resource-nav-card">
               <strong>3. Offene Version</strong>
-              <span>Schüler*innen öffnen <em>${config.openUrl}</em> und melden sich mit Klassen-Code, Namen/Kürzel und dem Passwort <strong>${config.openPassword}</strong> an.</span>
+              <span>Schueler*innen oeffnen <em>${config.openUrl}</em> und melden sich nur mit Namen oder Kuerzel an.</span>
             </article>
             <article class="resource-nav-card">
               <strong>4. SEB-Version</strong>
@@ -612,11 +610,11 @@ function renderTeacherEntryPage({ lessonId, entryId } = {}) {
             </article>
             <article class="resource-nav-card">
               <strong>5. SEB-Anmeldung</strong>
-              <span>Schüler*innen öffnen im Safe Exam Browser <em>${config.sebUrl}</em> und melden sich nur mit Klassen-Code und Namen an.</span>
+              <span>Schueler*innen oeffnen im Safe Exam Browser <em>${config.sebUrl}</em> und melden sich nur mit Namen oder Kuerzel an.</span>
             </article>
             <article class="resource-nav-card">
               <strong>6. Endkontrolle</strong>
-              <span>Immer selbst testen: Klasse angelegt, Code stimmt, Passwort notiert, offene Version funktioniert, SEB zeigt die richtige Lektion.</span>
+              <span>Immer selbst testen: richtige Lerngruppe freigegeben, offene Version funktioniert, SEB zeigt die richtige Lektion.</span>
             </article>
           </div>
         </section>
@@ -775,28 +773,20 @@ function renderStudentAccessPage({ mode, lessonId, errorText = "" }) {
           <h1>${heading}</h1>
           <p>
             ${isOpen
-              ? "Diese Version ist für Unterricht, Hausaufgaben oder gemeinsame Analysephasen gedacht und wird über Unterrichtspasswort, Klassen-Code und Namen freigeschaltet."
-              : "Diese Version läuft nur im Safe Exam Browser. Für die Zuordnung zur Klasse gibst du nur Klassen-Code und Namen an."}
+              ? "Diese Version ist fuer Unterricht, Hausaufgaben oder gemeinsame Analysephasen gedacht und wird nur ueber Namen oder Kuerzel freigeschaltet."
+              : "Diese Version laeuft nur im Safe Exam Browser. Fuer die Zuordnung zur freigegebenen Lerngruppe gibst du nur Namen oder Kuerzel an."}
           </p>
           <div class="notice">
             <strong>So funktioniert die Anmeldung:</strong>
-            <br>1. Klassen-Code exakt eingeben.
-            <br>2. Deinen Namen oder ein eindeutiges Kürzel eintragen.
-            ${isOpen ? "<br>3. Das Unterrichtspasswort eingeben." : ""}
-            <br>${isOpen ? "4." : "3."} Auf ${isOpen ? "Freischalten" : "Starten"} klicken und dann direkt in der zugewiesenen Lektion arbeiten.
+            <br>1. Deinen Namen oder ein eindeutiges Kuerzel eintragen.
+            <br>2. Auf ${isOpen ? "Freischalten" : "Starten"} klicken und dann direkt in der zugewiesenen Lektion arbeiten.
           </div>
           ${lesson ? `<div class="notice"><strong>Vorgewählte Lektion:</strong> ${lesson.title}<br>${lesson.sebPrompt}</div>` : ""}
           ${errorText ? `<div class="notice"><strong>Hinweis:</strong> ${errorText}</div>` : ""}
           <form method="post" action="${formAction}" class="form-grid">
             <input type="hidden" name="lessonId" value="${lessonId || ""}">
-            <label for="classCode">Klassen-Code</label>
-            <input id="classCode" name="classCode" type="text" autocomplete="off" placeholder="z. B. DOEB-10A">
-            <label for="displayName">Name / Kürzel</label>
+            <label for="displayName">Name / Kuerzel</label>
             <input id="displayName" name="displayName" type="text" autocomplete="name" placeholder="z. B. Nora S.">
-            ${isOpen ? `
-              <label for="password">Unterrichtspasswort</label>
-              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Passwort eingeben">
-            ` : ""}
             <div class="row">
               <button type="submit">${isOpen ? "Freischalten" : "Starten"}</button>
               <a class="button secondary" href="/">Zur Übersicht</a>
@@ -824,7 +814,7 @@ function renderTeacherLoginPage(errorText = "", redirectTo = "/teacher") {
           <h1>${isTeacherEntry ? "Lehrer*inneneingang entsperren" : "Lehrer*innen-Dashboard entsperren"}</h1>
           <p>${isTeacherEntry
             ? "Der Lehrer*inneneingang zeigt alle Lektionen, Passagen und Fragen direkt, ist aber mit demselben Passwort wie das Lehrer*innen-Dashboard geschützt."
-            : "Die Lehrer*innenansicht verwaltet Klassen-Codes, SEB-Lektionen, Peer Review und Lernfortschritte für diese eine 22-Bahnen-Einheit."}</p>
+            : "Die Lehrer*innenansicht verwaltet Lerngruppen, SEB-Lektionen, Peer Review und Lernfortschritte fuer diese eine 22-Bahnen-Einheit."}</p>
           ${errorText ? `<div class="notice"><strong>Hinweis:</strong> ${errorText}</div>` : ""}
           <form method="post" action="/auth/teacher" class="form-grid">
             <input type="hidden" name="redirectTo" value="${safeRedirect}">
@@ -854,7 +844,7 @@ function renderSebBlockedPage() {
             Diese Fassung akzeptiert nur Anfragen aus Safe Exam Browser.
             ${SEB_CONFIG_KEY_HASH ? " Zusätzlich ist serverseitig ein bestimmter SEB-Konfigurationsschlüssel hinterlegt." : ""}
           </div>
-          <p>Starte das Tool direkt im konfigurierten SEB-Fenster oder nutze alternativ die offene Version mit Passwort.</p>
+          <p>Starte das Tool direkt im konfigurierten SEB-Fenster oder nutze alternativ die offene Version nur mit Kuerzel.</p>
           <div class="row">
             <a class="button secondary" href="/open">Offene Version</a>
             <a class="button secondary" href="/">Zur Übersicht</a>
@@ -987,21 +977,11 @@ export function createApp() {
   });
 
   app.post("/auth/open", async (request, response) => {
-    const { password, classCode, displayName, lessonId } = request.body;
-
-    if (password !== OPEN_PASSWORD) {
-      response.status(401).send(renderStudentAccessPage({
-        mode: "open",
-        lessonId,
-        errorText: "Das Unterrichtspasswort stimmt nicht."
-      }));
-      return;
-    }
+    const { displayName, lessonId } = request.body;
 
     try {
       const access = await updateReaderStore(async (store) => (
         createOrResumeStudent(store, {
-          classCode,
           displayName,
           mode: "open",
           lessonId
@@ -1020,12 +1000,11 @@ export function createApp() {
   });
 
   app.post("/auth/seb", async (request, response) => {
-    const { classCode, displayName, lessonId } = request.body;
+    const { displayName, lessonId } = request.body;
 
     try {
       const access = await updateReaderStore(async (store) => (
         createOrResumeStudent(store, {
-          classCode,
           displayName,
           mode: "seb",
           lessonId
@@ -1074,7 +1053,7 @@ export function createApp() {
       clearStudentSessionOnly(response);
       response.send(renderStudentAccessPage({
         mode: "open",
-        errorText: "Die frühere Reader-Sitzung war nicht mehr gültig. Bitte melde dich mit Klassen-Code, Namen und Unterrichtspasswort erneut an."
+        errorText: "Die fruehere Reader-Sitzung war nicht mehr gueltig. Bitte melde dich mit Namen oder Kuerzel erneut an."
       }));
       return;
     }
@@ -1093,7 +1072,7 @@ export function createApp() {
       response.send(renderStudentAccessPage({
         mode: "open",
         lessonId: request.params.lessonId,
-        errorText: "Die frühere Reader-Sitzung war nicht mehr gültig. Bitte melde dich mit Klassen-Code, Namen und Unterrichtspasswort erneut an."
+        errorText: "Die fruehere Reader-Sitzung war nicht mehr gueltig. Bitte melde dich mit Namen oder Kuerzel erneut an."
       }));
       return;
     }
@@ -1116,7 +1095,7 @@ export function createApp() {
       clearStudentSessionOnly(response);
       response.send(renderStudentAccessPage({
         mode: "seb",
-        errorText: "Die frühere Reader-Sitzung war nicht mehr gültig. Bitte melde dich mit Klassen-Code und Namen erneut an."
+        errorText: "Die fruehere Reader-Sitzung war nicht mehr gueltig. Bitte melde dich mit Namen oder Kuerzel erneut an."
       }));
       return;
     }
@@ -1140,7 +1119,7 @@ export function createApp() {
       response.send(renderStudentAccessPage({
         mode: "seb",
         lessonId: request.params.lessonId,
-        errorText: "Die frühere Reader-Sitzung war nicht mehr gültig. Bitte melde dich mit Klassen-Code und Namen erneut an."
+        errorText: "Die fruehere Reader-Sitzung war nicht mehr gueltig. Bitte melde dich mit Namen oder Kuerzel erneut an."
       }));
       return;
     }

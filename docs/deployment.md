@@ -15,7 +15,7 @@ Empfohlenes Vorgehen:
 3. `npm install` als Build Command
 4. `npm start` als Start Command
 5. Variablen setzen:
-   `OPEN_VERSION_PASSWORD`, `TEACHER_DASHBOARD_PASSWORD`, optional `SEB_CONFIG_KEY_HASH`
+   `TEACHER_DASHBOARD_PASSWORD`, optional `SEB_CONFIG_KEY_HASH`
 6. Nach dem ersten Deploy `/teacher-entry` und `/teacher` testen
 7. Eine Testklasse anlegen und `open` sowie `seb` einmal mit Testnamen durchspielen
 

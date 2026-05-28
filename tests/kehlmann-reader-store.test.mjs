@@ -48,14 +48,12 @@ test("student registration reuses same learner and stores progress in selected l
   const classroom = createClassroom(store, { name: "Klasse 10D" });
 
   const first = createOrResumeStudent(store, {
-    classCode: classroom.code,
     displayName: "Nora S.",
     mode: "open",
     lessonId: "lesson-09-der-fall-vor-gericht"
   });
 
   const second = createOrResumeStudent(store, {
-    classCode: classroom.code,
     displayName: "Nora S.",
     mode: "seb",
     lessonId: "lesson-10-urteil-und-diskurs"
@@ -88,4 +86,17 @@ test("student registration reuses same learner and stores progress in selected l
 
   assert.equal(student.progress.completedEntries, 1);
   assert.equal(student.progress.lessonProgress.some((lesson) => lesson.id === "lesson-10-urteil-und-diskurs"), true);
+});
+
+test("student registration without class code rejects multiple open classes", () => {
+  const store = emptyStore();
+  createClassroom(store, { name: "Klasse 10E" });
+  createClassroom(store, { name: "Klasse 10F" });
+
+  assert.throws(() => {
+    createOrResumeStudent(store, {
+      displayName: "Nora S.",
+      mode: "open"
+    });
+  }, /nur eine Klasse gleichzeitig fuer die offene Version/i);
 });

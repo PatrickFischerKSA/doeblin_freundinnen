@@ -5,7 +5,7 @@ Digitale, autonome Unterrichtseinheit zu Alfred Döblins *Die beiden Freundinnen
 Die App bietet:
 
 - eingebettetes PDF der Erzählung
-- Registrierung über Klassen-Code und Namen
+- Registrierung nur über Namen oder Kürzel
 - offenen Reader und SEB-Version
 - Lehrer*innen-Dashboard mit Fortschrittsübersicht
 - Peer Review
@@ -29,7 +29,6 @@ In [render.yaml](/Users/patrickfischer/Documents/New%20project/doeblin_freundinn
 
 Für Render solltest du diese Variablen setzen:
 
-- `OPEN_VERSION_PASSWORD`
 - `TEACHER_DASHBOARD_PASSWORD`
 - optional `SEB_CONFIG_KEY_HASH`
 
@@ -46,14 +45,13 @@ Danach läuft die App standardmäßig unter [http://127.0.0.1:3017](http://127.0
 
 ## Zugänge
 
-- `/open` offene Version mit Unterrichtspasswort, Klassen-Code und Name
-- `/seb` Safe-Exam-Browser-Version mit Klassen-Code und Name
+- `/open` offene Version mit Name oder Kürzel
+- `/seb` Safe-Exam-Browser-Version mit Name oder Kürzel
 - `/teacher-entry` offener Lehrer*innen-Überblick über alle Lektionen
 - `/teacher` Lehrer*innen-Dashboard
 
 Standardwerte lokal:
 
-- Unterrichtspasswort: `giftmord`
 - Lehrer*innen-Passwort: `doeblin_berlin`
 
-Beide Werte können über Umgebungsvariablen überschrieben werden.
+Das Lehrer*innen-Passwort kann über eine Umgebungsvariable überschrieben werden.

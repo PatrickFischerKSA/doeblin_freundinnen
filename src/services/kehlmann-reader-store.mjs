@@ -166,6 +166,31 @@ export function getClassroomById(store, classId) {
   return store.classes.find((entry) => entry.id === classId) || null;
 }
 
+function eligibleClassroomsForMode(store, mode) {
+  const flag = mode === "seb" ? "allowSeb" : "allowOpen";
+  return store.classes
+    .filter((classroom) => classroom[flag] !== false)
+    .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime());
+}
+
+function resolveClassroomForMode(store, mode) {
+  const eligible = eligibleClassroomsForMode(store, mode);
+
+  if (!eligible.length) {
+    throw new Error(mode === "seb"
+      ? "Aktuell ist keine Klasse fuer die SEB-Version freigeschaltet."
+      : "Aktuell ist keine Klasse fuer die offene Version freigeschaltet.");
+  }
+
+  if (eligible.length > 1) {
+    throw new Error(mode === "seb"
+      ? "Fuer die vereinfachte Anmeldung darf nur eine Klasse gleichzeitig fuer SEB freigeschaltet sein."
+      : "Fuer die vereinfachte Anmeldung darf nur eine Klasse gleichzeitig fuer die offene Version freigeschaltet sein.");
+  }
+
+  return eligible[0];
+}
+
 export function getStudent(store, studentId) {
   return store.students.find((entry) => entry.id === studentId) || null;
 }
@@ -404,9 +429,11 @@ function validateSubmittedReview(record, criteria) {
 }
 
 export function createOrResumeStudent(store, { classCode, displayName, mode, lessonId }) {
-  const classroom = getClassroomByCode(store, classCode);
+  const classroom = classCode
+    ? getClassroomByCode(store, classCode)
+    : resolveClassroomForMode(store, mode);
   if (!classroom) {
-    throw new Error("Klassen-Code nicht gefunden.");
+    throw new Error("Klasse nicht gefunden.");
   }
 
   if (mode === "open" && classroom.allowOpen === false) {

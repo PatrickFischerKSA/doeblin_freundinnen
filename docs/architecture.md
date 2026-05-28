@@ -20,8 +20,8 @@ Dieses Repo liefert eine einzelne, abgeschlossene Unterrichtseinheit zu *Die Rei
 
 ## Zugangslogik
 
-- `/open`: Passwort + Klassen-Code + Name
-- `/seb`: nur im Safe Exam Browser, dann Klassen-Code + Name
+- `/open`: Name oder Kuerzel
+- `/seb`: nur im Safe Exam Browser, dann Name oder Kuerzel
 - `/teacher`: Lehrer*innen-Passwort
 
 ## Erweiterungspfad

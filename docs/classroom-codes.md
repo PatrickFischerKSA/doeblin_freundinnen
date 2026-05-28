@@ -1,56 +1,44 @@
-# Klassen-Codes und Schüler-Registrierung
+# Lerngruppen und Kuerzel-Registrierung
 
 ## Ziel
 
-Diese Anleitung beschreibt den sicheren Ablauf für Lehrkräfte vor und während des Unterrichts.
+Diese Anleitung beschreibt den sicheren Ablauf fuer Lehrkraefte vor und waehrend des Unterrichts.
 
 ## Vor dem Unterricht
 
-1. Öffne `/teacher`.
+1. Oeffne `/teacher`.
 2. Melde dich mit dem Lehrer*innen-Passwort an.
-3. Trage unter `Neue Klasse anlegen` einen eindeutigen Klassennamen ein.
-4. Klicke auf `Klasse erstellen`.
-5. Prüfe den sofort angezeigten Klassen-Code im Bereich `Aktueller Klassen-Code`.
-6. Klicke auf `Code kopieren`.
-7. Lege fest:
+3. Trage unter `Neue Lerngruppe anlegen` einen eindeutigen Namen ein.
+4. Klicke auf `Lerngruppe erstellen`.
+5. Lege fest:
    `Offene Version freigeben`, `SEB-Version freigeben`, `Aktive SEB-Lektion`, `Review-Lektion`.
-8. Klicke auf `Einstellungen speichern`.
+6. Achte darauf, dass pro Modus nur eine Lerngruppe gleichzeitig freigegeben ist.
+7. Klicke auf `Einstellungen speichern`.
 
-## Wenn ein Code ersetzt werden muss
+## Schueler-Registrierung in der offenen Version
 
-1. Wähle die betroffene Klasse im Dashboard aus.
-2. Klicke auf `Code neu erzeugen`.
-3. Kopiere den neuen Code.
-4. Teile ab diesem Moment nur noch den neuen Code mit der Lerngruppe.
+1. Schueler*in oeffnet `/open`.
+2. Eigenen Namen oder ein eindeutiges Kuerzel eingeben.
+3. Auf `Freischalten` klicken.
 
-## Schüler-Registrierung in der offenen Version
+## Schueler-Registrierung in der SEB-Version
 
-1. Schüler*in öffnet `/open`.
-2. Klassen-Code exakt eingeben.
-3. Eigenen Namen oder ein eindeutiges Kürzel eingeben.
-4. Unterrichtspasswort eingeben.
-5. Auf `Freischalten` klicken.
-
-## Schüler-Registrierung in der SEB-Version
-
-1. Schüler*in öffnet `/seb` im Safe Exam Browser.
-2. Klassen-Code exakt eingeben.
-3. Eigenen Namen oder ein eindeutiges Kürzel eingeben.
-4. Auf `Starten` klicken.
+1. Schueler*in oeffnet `/seb` im Safe Exam Browser.
+2. Eigenen Namen oder ein eindeutiges Kuerzel eingeben.
+3. Auf `Starten` klicken.
 
 ## Kontrollliste direkt vor Unterrichtsbeginn
 
-1. Prüfen, ob die richtige Klasse ausgewählt ist.
-2. Prüfen, ob der sichtbare Klassen-Code aktuell ist.
-3. Prüfen, ob die richtige SEB-Lektion gesetzt ist.
-4. Prüfen, ob `Offene Version` oder `SEB-Version` passend aktiviert sind.
+1. Pruefen, ob die richtige Lerngruppe ausgewaehlt ist.
+2. Pruefen, ob pro Modus nur eine Lerngruppe freigeschaltet ist.
+3. Pruefen, ob die richtige SEB-Lektion gesetzt ist.
+4. Pruefen, ob `Offene Version` oder `SEB-Version` passend aktiviert sind.
 5. Einmal selbst mit einem Testnamen den Login auf `/open` oder `/seb` durchspielen.
-6. Erst dann den Code an die Klasse weitergeben.
 
 ## Typische Fehlerquellen
 
-- Falscher Klassen-Code: neuen Code kopieren und exakt weitergeben.
-- Alte Klasse ausgewählt: vor dem Speichern immer den Klassennamen oben kontrollieren.
+- Mehrere Lerngruppen gleichzeitig freigegeben: pro Modus nur eine Lerngruppe aktiv lassen.
+- Alte Lerngruppe ausgewaehlt: vor dem Speichern immer den Lerngruppennamen oben kontrollieren.
 - Offene Version nicht freigegeben: `Offene Version freigeben` aktivieren und speichern.
 - SEB gesperrt: Zugriff nur im Safe Exam Browser oder mit korrekt gesetztem SEB-Hash.
-- Login schlägt in `/open` fehl: neben Code und Namen auch das Unterrichtspasswort prüfen.
+- Login schlaegt fehl: Schreibweise des Kuerzels pruefen und kontrollieren, ob die richtige Lerngruppe freigegeben ist.
