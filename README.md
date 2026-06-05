@@ -15,8 +15,9 @@ Die App bietet:
 - explizite interdisziplinäre Linsen zu Forensik, Chemie/Toxikologie, Rechtswissenschaft und Geschichte
 - vertiefende Nachwort-Module zu Handschrift, Graphologie, Schaubild, Fallarchiv und Textmontage
 - neue Forschungsdossiers zu queerer Weimarer Republik, Giftmorddiskurs, Gattungsfrage und Archivarbeit, eingearbeitet in die bestehenden Lektionen
-- eingebundene PDF-Materialien zu Koos, Weiler, Jasper, Dertinger und Silveira
+- eingebundene Forschungsmaterialien zu Koos, Weiler, Jasper, Dertinger und Silveira
 - erweiterte Gerichtsprozesssimulation mit zusätzlichen Kontext- und Diskursmaterialien
+- bereinigte Asset-Auslieferung ohne große Altlasten aus anderen Einheiten
 
 ## Render
 
