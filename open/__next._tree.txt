@@ -1,0 +1,3 @@
+:HL["/doeblin_freundinnen/_next/static/css/70bc959cc10022fd.css","style"]
+:HL["/doeblin_freundinnen/_next/static/css/641aaa8822e9a0ed.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"open","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"nUtWDMWdZk-4twZKpFolb"}
